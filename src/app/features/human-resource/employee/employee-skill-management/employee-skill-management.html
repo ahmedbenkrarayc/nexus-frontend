@@ -1,0 +1,136 @@
+<div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-white/[0.05] dark:bg-white/[0.03]">
+  <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-100 dark:border-white/5">
+    <h2 class="text-xl font-semibold text-gray-800 dark:text-white/90 flex items-center gap-2">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-brand-500"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Employee Skills
+    </h2>
+    @if (!showAddForm) {
+      <button (click)="toggleAddForm()" class="px-4 py-2 bg-brand-50 text-brand-600 hover:bg-brand-100 hover:text-brand-700 dark:bg-brand-500/10 dark:text-brand-400 dark:hover:bg-brand-500/20 rounded-xl font-medium text-sm flex items-center gap-1.5 transition-colors">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Add Skill
+      </button>
+    }
+  </div>
+
+  @if (showAddForm) {
+    <div class="mb-8 p-6 rounded-2xl border border-brand-100 bg-brand-50/50 dark:bg-brand-500/5 dark:border-brand-500/20 relative overflow-hidden">
+      <!-- Decorative circle for UI softness -->
+      <div class="absolute -top-10 -right-10 w-32 h-32 bg-brand-200/20 rounded-full blur-xl dark:bg-brand-500/10 pointer-events-none"></div>
+      
+      <div class="flex items-center justify-between mb-6 relative z-10">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-brand-100/50 flex items-center justify-center text-brand-600 dark:bg-brand-500/20 dark:text-brand-400">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-brand-900 dark:text-brand-100">Assign a New Skill</h3>
+            <p class="text-sm text-brand-600/80 dark:text-brand-400/80">Select an available skill and verify its proficiency level.</p>
+          </div>
+        </div>
+        <button (click)="toggleAddForm()" class="text-brand-400 hover:text-brand-600 dark:hover:text-brand-300 transition-colors bg-white/50 dark:bg-black/20 p-2 rounded-full">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 relative z-10">
+        <div>
+          <label class="block text-sm font-medium text-brand-800 mb-2 dark:text-brand-200">Select Skill</label>
+          <div class="relative">
+            <select [(ngModel)]="newSkillId" class="block w-full pl-3 pr-10 py-3 border border-brand-200/60 rounded-xl bg-white/90 dark:bg-white/[0.03] dark:border-white/[0.1] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 transition-all text-sm shadow-sm hover:border-brand-300 appearance-none cursor-pointer">
+              <option [ngValue]="null" disabled selected>Search or choose a skill...</option>
+              @for (opt of availableSkills; track opt.id) {
+                <option [value]="opt.id">{{ opt.name }}</option>
+              }
+            </select>
+            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-brand-400">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-brand-800 mb-2 dark:text-brand-200">Proficiency Level</label>
+          <div class="relative">
+            <select [(ngModel)]="newSkillLevel" class="block w-full pl-3 pr-10 py-3 border border-brand-200/60 rounded-xl bg-white/90 dark:bg-white/[0.03] dark:border-white/[0.1] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 transition-all text-sm shadow-sm hover:border-brand-300 appearance-none cursor-pointer">
+              @for (lvl of levels; track lvl) {
+                <option [value]="lvl">{{ lvl | titlecase }}</option>
+              }
+            </select>
+            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-brand-400">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-3 relative z-10">
+        <button (click)="toggleAddForm()" class="px-5 py-2.5 rounded-xl border border-brand-200/60 text-brand-700 bg-white/50 hover:bg-white/80 dark:border-brand-500/20 dark:text-brand-300 dark:bg-brand-500/10 font-medium text-sm transition-all">Cancel</button>
+        <button [disabled]="!newSkillId" (click)="addSkill()" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-sm hover:shadow-md transition-all">Assign Skill</button>
+      </div>
+    </div>
+  }
+
+  @if (skills.length > 0) {
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      @for (skill of skills; track skill.id) {
+        <div class="group relative rounded-2xl border border-gray-100 bg-white dark:bg-[#1a1c23] dark:border-white/5 p-5 flex flex-col sm:flex-row shadow-[0_2px_8px_-4px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-brand-100 dark:hover:border-brand-500/30 transition-all duration-300 overflow-hidden">
+          
+          <!-- Subtle color line on hover -->
+          <div class="absolute top-0 left-0 w-1 h-full bg-brand-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          
+          <div class="flex-1 flex flex-col justify-center">
+            <span class="block font-semibold text-gray-800 dark:text-white/90 text-base mb-1">{{ skill.name }}</span>
+            <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              Updated {{ skill.lastUpdatedAt | date:'mediumDate' }}
+            </span>
+          </div>
+          
+          <div class="mt-4 sm:mt-0 flex flex-col items-start sm:items-end justify-center min-w-[130px]">
+            @if (editingSkillId === skill.id) {
+              <!-- Edit mode -->
+              <div class="flex flex-col gap-2 w-full items-end">
+                <select [(ngModel)]="editingLevel" class="block w-full px-2 py-1.5 border border-brand-200 rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-900 dark:text-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500/20 text-xs font-semibold uppercase tracking-wider cursor-pointer">
+                  @for (lvl of levels; track lvl) {
+                    <option [value]="lvl">{{ lvl }}</option>
+                  }
+                </select>
+                <div class="flex items-center gap-1.5 opacity-100">
+                  <button (click)="saveEdit(skill)" class="flex items-center justify-center p-1.5 bg-success-50 text-success-600 hover:bg-success-100 rounded-lg dark:bg-success-500/10 dark:text-success-400 transition-colors" title="Save">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </button>
+                  <button (click)="cancelEdit()" class="flex items-center justify-center p-1.5 bg-gray-50 text-gray-500 hover:bg-gray-100 rounded-lg dark:bg-white/5 dark:text-gray-400 transition-colors" title="Cancel">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  </button>
+                </div>
+              </div>
+            } @else {
+              <!-- Display mode -->
+              <div class="mb-2">
+                <app-badge [color]="skill.level === 'EXPERT' ? 'success' : (skill.level === 'INTERMEDIATE' ? 'warning' : 'primary')">
+                  {{ skill.level }}
+                </app-badge>
+              </div>
+              <div class="flex items-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pt-1">
+                <button (click)="startEdit(skill)" class="text-xs font-semibold text-brand-500 hover:text-brand-700 dark:text-brand-400 transition-colors flex items-center gap-1">
+                  Edit
+                </button>
+                <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-600"></span>
+                <button (click)="removeSkill(skill)" class="text-xs font-semibold text-error-500 hover:text-error-700 dark:text-error-400 transition-colors flex items-center gap-1">
+                  Remove
+                </button>
+              </div>
+            }
+          </div>
+          
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="text-center py-12 px-6 bg-gray-50/50 rounded-2xl border border-dashed border-gray-200 dark:bg-white/[0.02] dark:border-white/10">
+      <div class="mx-auto w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-gray-400 mb-4 dark:bg-white/5">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">No skills recorded</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400 max-w-sm mx-auto mb-6">This employee does not have any skills registered in the system yet. Start by assigning a new skill above.</p>
+    </div>
+  }
+</div>

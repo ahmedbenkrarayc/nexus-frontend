@@ -1,0 +1,106 @@
+/* Custom Quill Editor Integration */
+.custom-quill-wrapper {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--color-gray-200);
+}
+
+.dark .custom-quill-wrapper {
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.custom-quill-wrapper .ql-toolbar.ql-snow {
+  background-color: var(--color-gray-50);
+  border: none;
+  border-bottom: 1px solid var(--color-gray-200);
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  font-family: inherit;
+  padding: 12px 16px;
+}
+
+.dark .custom-quill-wrapper .ql-toolbar.ql-snow {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.custom-quill-wrapper .ql-container.ql-snow {
+  border: none !important;
+  background-color: var(--color-white);
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  font-family: var(--font-outfit), sans-serif;
+  color: var(--color-gray-800);
+  font-size: 0.875rem;
+}
+
+.dark .custom-quill-wrapper .ql-container.ql-snow {
+  background-color: var(--color-gray-900);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.custom-quill-wrapper .ql-editor {
+  min-height: 250px;
+  padding: 20px;
+}
+
+/* Base Light and Dark Mode specifics for Toolbar SVGs */
+.dark .custom-quill-wrapper .ql-stroke {
+  stroke: var(--color-gray-400) !important;
+}
+.dark .custom-quill-wrapper .ql-fill {
+  fill: var(--color-gray-400) !important;
+}
+.dark .custom-quill-wrapper .ql-picker-label {
+  color: var(--color-gray-400) !important;
+}
+.dark .custom-quill-wrapper .ql-snow .ql-picker.ql-expanded .ql-picker-options {
+  background-color: var(--color-gray-800) !important;
+  border-color: var(--color-gray-700) !important;
+}
+.dark .custom-quill-wrapper .ql-snow .ql-picker-options .ql-picker-item {
+  color: var(--color-gray-300) !important;
+}
+
+/* Hover, Active, and Focus States for Toolbar */
+.custom-quill-wrapper .ql-snow .ql-toolbar button:hover .ql-stroke,
+.custom-quill-wrapper .ql-snow .ql-toolbar button:focus .ql-stroke,
+.custom-quill-wrapper .ql-snow .ql-toolbar button.ql-active .ql-stroke,
+.custom-quill-wrapper .ql-snow .ql-picker-label:hover .ql-stroke,
+.custom-quill-wrapper .ql-snow .ql-picker-label.ql-active .ql-stroke,
+.custom-quill-wrapper .ql-snow .ql-picker-item:hover .ql-stroke,
+.custom-quill-wrapper .ql-snow .ql-picker-item.ql-selected .ql-stroke {
+  stroke: var(--color-brand-500) !important;
+}
+
+.custom-quill-wrapper .ql-snow .ql-toolbar button:hover .ql-fill,
+.custom-quill-wrapper .ql-snow .ql-toolbar button:focus .ql-fill,
+.custom-quill-wrapper .ql-snow .ql-toolbar button.ql-active .ql-fill,
+.custom-quill-wrapper .ql-snow .ql-picker-label:hover .ql-fill,
+.custom-quill-wrapper .ql-snow .ql-picker-label.ql-active .ql-fill,
+.custom-quill-wrapper .ql-snow .ql-picker-item:hover .ql-fill,
+.custom-quill-wrapper .ql-snow .ql-picker-item.ql-selected .ql-fill {
+  fill: var(--color-brand-500) !important;
+}
+
+.custom-quill-wrapper .ql-snow .ql-picker-label:hover,
+.custom-quill-wrapper .ql-snow .ql-picker-label.ql-active,
+.custom-quill-wrapper .ql-snow .ql-picker-item:hover,
+.custom-quill-wrapper .ql-snow .ql-picker-item.ql-selected {
+  color: var(--color-brand-500) !important;
+}
+
+/* Tooltip Adaptation */
+.custom-quill-wrapper .ql-snow .ql-tooltip {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  box-shadow: var(--shadow-theme-md);
+  color: var(--color-gray-700);
+  border-radius: 6px;
+}
+
+.dark .custom-quill-wrapper .ql-snow .ql-tooltip {
+  background-color: var(--color-gray-800);
+  border-color: var(--color-gray-700);
+  color: var(--color-gray-300);
+}

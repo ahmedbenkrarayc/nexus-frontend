@@ -1,0 +1,97 @@
+<div class="p-6 max-w-4xl mx-auto">
+  @if (loading$ | async) {
+    <div class="flex items-center justify-center h-64">
+      <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-500"></div>
+    </div>
+  } @else if (error$ | async) {
+    <div class="p-8 text-center text-red-500">
+      {{ error$ | async }}
+    </div>
+  } @else if (request$ | async; as request) {
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-sm text-gray-500 mb-2">
+        <a routerLink="/employee/requests" class="hover:text-brand-500 flex items-center gap-1">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Back to Requests
+        </a>
+      </div>
+      <h1 class="text-3xl font-bold text-gray-800 dark:text-white/90">Staffing Request Details</h1>
+      <p class="text-gray-500 mt-1">Request #{{ request.requestId }}</p>
+    </div>
+
+    <div class="space-y-6">
+      <!-- Status Card -->
+      <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/[0.05] dark:bg-white/[0.03] flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="p-3 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-500">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block text-sm text-gray-500">Current Status</span>
+            <app-badge [color]="getBadgeColor(request.status)" variant="light" size="md">
+              {{ request.status }}
+            </app-badge>
+          </div>
+        </div>
+        <div class="text-right">
+          <span class="block text-sm text-gray-500">Proposed Period</span>
+          <span class="font-medium text-gray-800 dark:text-white/90">
+            {{ request.requestedStartDate | date }} - {{ request.requestedEndDate ? (request.requestedEndDate | date) : 'Ongoing' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Project & Role Info -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/[0.05] dark:bg-white/[0.03]">
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Project Information</h2>
+          <div class="space-y-3">
+            <div>
+              <span class="text-xs text-gray-400 block">Name</span>
+              <span class="text-lg font-medium text-gray-800 dark:text-white/90">{{ request.projectName }}</span>
+            </div>
+            <div>
+              <span class="text-xs text-gray-400 block">Campus</span>
+              <span class="text-sm text-gray-600 dark:text-gray-300">{{ request.projectCampus }}</span>
+            </div>
+            <div class="pt-4">
+              <app-button variant="outline" size="sm" [routerLink]="['/employee/projects', request.projectId]">
+                View Project Details
+              </app-button>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/[0.05] dark:bg-white/[0.03]">
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Requested Position</h2>
+          <div class="space-y-3">
+            <div>
+              <span class="text-xs text-gray-400 block">Role</span>
+              <span class="text-lg font-medium text-gray-800 dark:text-white/90">{{ request.requestedRole }}</span>
+            </div>
+            <div>
+              <span class="text-xs text-gray-400 block">Engagement Level</span>
+              <span class="text-sm text-gray-600 dark:text-gray-300">{{ request.requestedEngagementLevel }}</span>
+            </div>
+            <div>
+              <span class="text-xs text-gray-400 block">Requested By</span>
+              <span class="text-sm text-gray-600 dark:text-gray-300">{{ request.requesterName }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comments -->
+      <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/[0.05] dark:bg-white/[0.03]">
+        <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Requester's Comment</h2>
+        <div class="p-4 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/[0.05] text-gray-600 dark:text-gray-300 italic leading-relaxed">
+          {{ request.comment || 'No comment provided by the requester.' }}
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,68 @@
+<div class="p-6">
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-2xl font-semibold text-gray-800 dark:text-white/90">Allocation Requests Tracker</h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400">Track and view resource requests across all your active projects</p>
+    </div>
+  </div>
+
+  <div class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-white/[0.05] dark:bg-white/[0.03]">
+    @if (loading$ | async) {
+      <div class="flex items-center justify-center h-64">
+        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-500"></div>
+      </div>
+    } @else {
+      <div class="max-w-full overflow-x-auto">
+        <table class="min-w-full">
+        <thead class="border-b border-gray-100 dark:border-white/[0.05]">
+          <tr>
+            <th class="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400 uppercase tracking-wider">Project ID</th>
+            <th class="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400 uppercase tracking-wider">Required Resource</th>
+            <th class="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400 uppercase tracking-wider">Start Date</th>
+            <th class="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400 uppercase tracking-wider">Candidate</th>
+            <th class="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400 uppercase tracking-wider">Status</th>
+            <th class="px-5 py-3 font-medium text-gray-500 text-end text-theme-xs dark:text-gray-400 uppercase tracking-wider">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 dark:divide-white/[0.05]">
+          @if ((requests$ | async)?.length) {
+            @for (req of (requests$ | async); track req.id) {
+            <tr class="hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors">
+              <td class="px-5 py-4 text-theme-sm">
+                <a [routerLink]="['/project-manager/projects', req.projectId]" class="text-brand-600 font-medium hover:text-brand-800">#{{ req.projectId }}</a>
+              </td>
+              <td class="px-5 py-4">
+                <span class="block font-medium text-gray-800 text-theme-sm dark:text-white/90">{{ req.requiredRole }}</span>
+                <span class="block text-gray-500 text-xs mt-0.5">{{ req.requiredSkill }} · {{ req.engagementLevel }}</span>
+              </td>
+              <td class="px-5 py-4 text-gray-500 text-theme-sm dark:text-gray-400">
+                {{ req.startDate | date:'mediumDate' }}
+              </td>
+              <td class="px-5 py-4 text-gray-500 text-theme-sm dark:text-gray-400">
+                {{ req.specificEmployeeId ? 'ID #' + req.specificEmployeeId : 'Open Request' }}
+              </td>
+              <td class="px-5 py-4">
+                <app-badge [color]="req.status === 'APPROVED' ? 'success' : (req.status === 'PENDING' ? 'warning' : 'error')" variant="light" size="sm">
+                  {{ req.status }}
+                </app-badge>
+              </td>
+              <td class="px-5 py-4 text-end">
+                <button [routerLink]="['/project-manager/requests', req.id]" class="text-gray-500 hover:text-brand-500 transition-colors">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </td>
+            </tr>
+            }
+          } @else {
+            <tr>
+              <td colspan="6" class="px-5 py-8 text-center text-gray-500 dark:text-gray-400">
+                You haven't made any resource requests yet.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      </div>
+    }
+  </div>
+</div>

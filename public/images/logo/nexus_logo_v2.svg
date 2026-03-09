@@ -1,0 +1,56 @@
+<svg width="100%" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+<style>
+@media (prefers-color-scheme: dark) {
+  .wordmark { fill: #f0eefc; }
+  .sub { fill: #9f99e8; }
+  .tagline { fill: #6b65c4; }
+  .divider { stroke: #3c3489; }
+}
+@media (prefers-color-scheme: light) {
+  .wordmark { fill: #1a1730; }
+  .sub { fill: #534AB7; }
+  .tagline { fill: #8880d8; }
+  .divider { stroke: #ceccf5; }
+}
+</style>
+
+<polygon points="100,50 130,68 130,104 100,122 70,104 70,68" fill="#534AB7" opacity="1"/>
+<polygon points="100,50 130,68 130,104 100,122 70,104 70,68" fill="none" stroke="#7F77DD" stroke-width="1.5"/>
+
+<polygon points="138,72 168,90 168,126 138,144 108,126 108,90" fill="#3C3489" opacity="0.85"/>
+<polygon points="138,72 168,90 168,126 138,144 108,126 108,90" fill="none" stroke="#534AB7" stroke-width="1"/>
+
+<polygon points="62,72 92,90 92,126 62,144 32,126 32,90" fill="#7F77DD" opacity="0.6"/>
+<polygon points="62,72 92,90 92,126 62,144 32,126 32,90" fill="none" stroke="#AFA9EC" stroke-width="1"/>
+
+<polygon points="100,94 130,112 130,148 100,166 70,148 70,112" fill="#26215C" opacity="0.9"/>
+<polygon points="100,94 130,112 130,148 100,166 70,148 70,112" fill="none" stroke="#534AB7" stroke-width="0.8"/>
+
+<line x1="100" y1="50" x2="100" y2="122" stroke="#AFA9EC" stroke-width="0.5" opacity="0.4"/>
+<line x1="70" y1="68" x2="130" y2="104" stroke="#AFA9EC" stroke-width="0.5" opacity="0.4"/>
+<line x1="130" y1="68" x2="70" y2="104" stroke="#AFA9EC" stroke-width="0.5" opacity="0.4"/>
+
+<circle cx="100" cy="86" r="5" fill="#EEEDFE" opacity="0.9"/>
+<circle cx="130" cy="86" r="3" fill="#7F77DD" opacity="0.7"/>
+<circle cx="70" cy="86" r="3" fill="#7F77DD" opacity="0.7"/>
+<circle cx="100" cy="130" r="3" fill="#534AB7" opacity="0.7"/>
+<circle cx="130" cy="108" r="2.5" fill="#AFA9EC" opacity="0.6"/>
+<circle cx="70" cy="108" r="2.5" fill="#AFA9EC" opacity="0.6"/>
+
+<text x="200" y="158"
+  font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+  font-size="100"
+  font-weight="800"
+  letter-spacing="-4"
+  class="wordmark">NEXUS</text>
+
+<line x1="200" y1="178" x2="638" y2="178" stroke-width="1.5" class="divider"/>
+
+<text x="202" y="202"
+  font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+  font-size="13"
+  font-weight="400"
+  letter-spacing="5"
+  class="tagline">MULTI-CAMPUS RESOURCE ALLOCATION</text>
+
+</svg>

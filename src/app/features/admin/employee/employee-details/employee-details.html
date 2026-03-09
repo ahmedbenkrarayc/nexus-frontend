@@ -1,0 +1,91 @@
+<div class="p-6 max-w-5xl mx-auto">
+  @if (employee$ | async; as employee) {
+
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+      <div class="flex items-center gap-5">
+        <div class="w-20 h-20 rounded-2xl bg-brand-500 text-white flex items-center justify-center text-3xl font-bold shadow-lg shadow-brand-500/20">
+          {{ employee.fname[0] }}{{ employee.lname[0] }}
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold text-gray-800 dark:text-white/90">{{ employee.fname }} {{ employee.lname }}</h1>
+          <p class="text-brand-500 font-medium">{{ employee.code }}</p>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <app-button variant="outline" [routerLink]="['/admin/employees', employee.id, 'edit']">
+          <span class="flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Edit Profile
+          </span>
+        </app-button>
+        <app-button variant="primary" [routerLink]="['/admin/employees']">Back to Directory</app-button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Employee Info -->
+      <div class="lg:col-span-2 space-y-8">
+        <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-white/[0.05] dark:bg-white/[0.03]">
+          <h2 class="text-xl font-semibold text-gray-800 dark:text-white/90 mb-6 flex items-center gap-2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-brand-500"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Personal Information
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12">
+            <div>
+              <dt class="text-sm text-gray-500 dark:text-gray-400 mb-1">First Name</dt>
+              <dd class="text-lg font-medium text-gray-800 dark:text-white/90">{{ employee.fname }}</dd>
+            </div>
+            <div>
+              <dt class="text-sm text-gray-500 dark:text-gray-400 mb-1">Last Name</dt>
+              <dd class="text-lg font-medium text-gray-800 dark:text-white/90">{{ employee.lname }}</dd>
+            </div>
+            <div>
+              <dt class="text-sm text-gray-500 dark:text-gray-400 mb-1">Email Address</dt>
+              <dd class="text-lg font-medium text-gray-800 dark:text-white/90">{{ employee.email }}</dd>
+            </div>
+            <div>
+              <dt class="text-sm text-gray-500 dark:text-gray-400 mb-1">Joined Date</dt>
+              <dd class="text-lg font-medium text-gray-800 dark:text-white/90">{{ employee.createdAt | date:'mediumDate' }}</dd>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Side Card -->
+      <div class="space-y-8">
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/[0.05] dark:bg-white/[0.03]">
+          <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90 mb-4">Account Status</h3>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-gray-500 dark:text-gray-400 text-sm">Auth User ID</span>
+              <span class="font-mono text-xs px-2 py-1 rounded bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-300">#{{ employee.authUser }}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-500 dark:text-gray-400 text-sm">System Roles</span>
+              <div class="flex flex-wrap gap-1.5 justify-end">
+                @for (role of roles$ | async; track role) {
+                  <app-badge color="info">{{ role }}</app-badge>
+                }
+              </div>
+            </div>
+            <hr class="border-gray-100 dark:border-white/10">
+            <div class="pt-2">
+              <app-button variant="outline" className="w-full text-error-500 border-error-200 hover:bg-error-50">
+                Reset Password
+              </app-button>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+    </div>
+
+  } @else {
+    <div class="flex items-center justify-center h-64">
+      <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-500"></div>
+    </div>
+  }
+</div>
+

@@ -1,0 +1,119 @@
+<div class="p-6 max-w-4xl mx-auto">
+  <div class="mb-6">
+    <h1 class="text-2xl font-semibold text-gray-800 dark:text-white/90">
+      {{ isEditMode ? 'Update Campus' : 'Create New Campus' }}
+    </h1>
+    <p class="text-sm text-gray-500 dark:text-gray-400">
+      {{ isEditMode ? 'Modify campus details and location' : 'Enter details to add a new organization campus' }}
+    </p>
+  </div>
+
+  @if (error$ | async; as error) {
+    <div class="rounded-lg bg-error-50 p-4 border border-error-200 mb-6 dark:bg-error-500/10 dark:border-error-500/20">
+      <div class="flex items-start">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-error-400" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div class="ml-3">
+          <h3 class="text-sm font-medium text-error-800 dark:text-error-400">Unable to save changes</h3>
+          <div class="mt-1 text-sm text-error-700 dark:text-error-500">
+            {{ error }}
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <form [formGroup]="campusForm" (ngSubmit)="onSubmit()" class="space-y-6">
+    <!-- Basic Information -->
+    <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-white/[0.05] dark:bg-white/[0.03]">
+      <h2 class="text-lg font-medium text-gray-800 dark:text-white/90 mb-4">Basic Information</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Campus Name</label>
+          <app-input-field
+            formControlName="name"
+            placeholder="e.g. Main Headquarters"
+            [error]="!!(campusForm.get('name')?.touched && campusForm.get('name')?.invalid)"
+            errorMessage="Campus name is required"
+            hint="Enter a descriptive name for the campus"
+          ></app-input-field>
+        </div>
+        <div>
+          <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Timezone</label>
+          <app-input-field
+            formControlName="timezone"
+            placeholder="e.g. UTC+1"
+            [error]="!!(campusForm.get('timezone')?.touched && campusForm.get('timezone')?.invalid)"
+            errorMessage="Timezone is required"
+            hint="Set the local timezone"
+          ></app-input-field>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Location Information -->
+    <div formGroupName="location" class="rounded-xl border border-gray-200 bg-white p-6 dark:border-white/[0.05] dark:bg-white/[0.03]">
+      <h2 class="text-lg font-medium text-gray-800 dark:text-white/90 mb-4">Location</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Country</label>
+          <app-select
+            formControlName="country"
+            [options]="countryOptions"
+            placeholder="Select a country"
+            [error]="!!(campusForm.get('location.country')?.touched && campusForm.get('location.country')?.invalid)"
+            errorMessage="Country is required"
+            (valueChange)="onCountryChangeFromSelect($event)"
+          ></app-select>
+        </div>
+        <div>
+          <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">City</label>
+          <app-select
+            formControlName="city"
+            [options]="cityOptions"
+            [placeholder]="campusForm.get('location.country')?.value ? 'Select a city' : 'Select country first'"
+            [error]="!!(campusForm.get('location.city')?.touched && campusForm.get('location.city')?.invalid)"
+            errorMessage="City is required"
+          ></app-select>
+        </div>
+        <div>
+          <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Longitude</label>
+          <app-input-field
+            formControlName="longitude"
+            placeholder="e.g. -7.3892"
+            [error]="!!(campusForm.get('location.longitude')?.touched && campusForm.get('location.longitude')?.invalid)"
+            errorMessage="Must be a number between -180 and 180"
+          ></app-input-field>
+        </div>
+        <div>
+          <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Latitude</label>
+          <app-input-field
+            formControlName="latitude"
+            placeholder="e.g. 33.5731"
+            [error]="!!(campusForm.get('location.latitude')?.touched && campusForm.get('location.latitude')?.invalid)"
+            errorMessage="Must be a number between -90 and 90"
+          ></app-input-field>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-end gap-3 pt-4">
+      <app-button variant="outline" type="button" [routerLink]="['/admin/campuses']">Cancel</app-button>
+      <app-button variant="primary" type="submit" [disabled]="(loading$ | async) === true">
+        @if (loading$ | async) {
+          <span class="flex items-center gap-2">
+            <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+            Saving...
+          </span>
+        } @else {
+          {{ isEditMode ? 'Update' : 'Create' }} Campus
+        }
+      </app-button>
+    </div>
+  </form>
+</div>
