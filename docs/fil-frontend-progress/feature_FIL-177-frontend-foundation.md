@@ -10,3 +10,4 @@
 - FIL-184 | implementation checkpoint for frontend foundation
 - FIL-185 | implementation checkpoint for frontend foundation
 - FIL-186 | implementation checkpoint for frontend foundation
+- FIL-187 | implementation checkpoint for frontend foundation
