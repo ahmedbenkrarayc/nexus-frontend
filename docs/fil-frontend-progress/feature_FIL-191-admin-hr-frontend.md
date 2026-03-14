@@ -4,3 +4,4 @@
 - FIL-192 | implementation checkpoint for admin and hr frontend
 - FIL-193 | implementation checkpoint for admin and hr frontend
 - FIL-194 | implementation checkpoint for admin and hr frontend
+- FIL-195 | implementation checkpoint for admin and hr frontend
