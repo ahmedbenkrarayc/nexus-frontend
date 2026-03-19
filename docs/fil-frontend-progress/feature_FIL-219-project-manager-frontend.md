@@ -3,3 +3,4 @@
 - FIL-219 | implementation checkpoint for project manager frontend
 - FIL-220 | implementation checkpoint for project manager frontend
 - FIL-221 | implementation checkpoint for project manager frontend
+- FIL-222 | implementation checkpoint for project manager frontend
