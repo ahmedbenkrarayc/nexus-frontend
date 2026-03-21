@@ -11,3 +11,4 @@
 - FIL-227 | implementation checkpoint for project manager frontend
 - FIL-228 | implementation checkpoint for project manager frontend
 - FIL-229 | implementation checkpoint for project manager frontend
+- FIL-230 | implementation checkpoint for project manager frontend
