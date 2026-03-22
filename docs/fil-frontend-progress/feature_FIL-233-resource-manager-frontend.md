@@ -2,3 +2,4 @@
 
 - FIL-233 | implementation checkpoint for resource manager frontend
 - FIL-234 | implementation checkpoint for resource manager frontend
+- FIL-235 | implementation checkpoint for resource manager frontend
