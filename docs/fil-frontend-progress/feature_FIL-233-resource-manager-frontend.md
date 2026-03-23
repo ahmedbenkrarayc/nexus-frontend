@@ -8,3 +8,4 @@
 - FIL-238 | implementation checkpoint for resource manager frontend
 - FIL-239 | implementation checkpoint for resource manager frontend
 - FIL-240 | implementation checkpoint for resource manager frontend
+- FIL-241 | implementation checkpoint for resource manager frontend
