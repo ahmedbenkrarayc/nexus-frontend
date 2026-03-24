@@ -12,3 +12,4 @@
 - FIL-242 | implementation checkpoint for resource manager frontend
 - FIL-243 | implementation checkpoint for resource manager frontend
 - FIL-244 | implementation checkpoint for resource manager frontend
+- FIL-245 | implementation checkpoint for resource manager frontend
