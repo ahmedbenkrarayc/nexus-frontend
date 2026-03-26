@@ -8,3 +8,4 @@
 - FIL-252 | implementation checkpoint for employee self service frontend
 - FIL-253 | implementation checkpoint for employee self service frontend
 - FIL-254 | implementation checkpoint for employee self service frontend
+- FIL-255 | implementation checkpoint for employee self service frontend
