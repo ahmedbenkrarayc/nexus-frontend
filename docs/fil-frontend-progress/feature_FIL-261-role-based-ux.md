@@ -8,3 +8,4 @@
 - FIL-266 | implementation checkpoint for role based access and ux
 - FIL-267 | implementation checkpoint for role based access and ux
 - FIL-268 | implementation checkpoint for role based access and ux
+- FIL-269 | implementation checkpoint for role based access and ux
